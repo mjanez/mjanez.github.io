@@ -1,43 +1,111 @@
-{{- $base := .Site.BaseURL -}}
-{{- $image := .Site.Params.hero_avatar | default "/images/portrait.jpg" -}}
+{{- $data := partial "data.html" . -}}
+{{- $lang := partial "lang.html" . -}}
+{{- $rootURL := strings.TrimRight "/" .Site.BaseURL -}}
+{{- $websiteID := printf "%s/#website" $rootURL -}}
+{{- $personID := printf "%s/#person" $rootURL -}}
+{{- $pageID := printf "%s#profilepage" .Permalink -}}
+{{- $projectsID := printf "%s#featured-projects" .Permalink -}}
+{{- $image := (.Site.Params.hero_avatar | default "/images/portrait.jpg") | absURL -}}
 {{- $email := .Site.Params.links.email | default "" -}}
 {{- $sameAs := slice .Site.Params.links.github .Site.Params.links.linkedin -}}
-{{- $faq := slice
-  (dict "q" (T "faq_services_q") "a" (T "faq_services_a"))
-  (dict "q" (T "faq_stack_q") "a" (T "faq_stack_a"))
-  (dict "q" (T "faq_contact_q") "a" (T "faq_contact_a"))
+{{- $currentExp := index $data.experience 0 -}}
+
+{{- $knowsAbout := slice
+  (dict "@type" "DefinedTerm" "name" "Data Governance" "sameAs" "http://www.wikidata.org/entity/Q5227290")
+  (dict "@type" "DefinedTerm" "name" "Semantic Web" "sameAs" "https://www.w3.org/standards/semanticweb/")
+  (dict "@type" "DefinedTerm" "name" "DCAT-AP" "sameAs" "https://www.w3.org/TR/vocab-dcat-3/")
+  (dict "@type" "DefinedTerm" "name" "RDF" "sameAs" "https://www.w3.org/RDF/")
+  (dict "@type" "DefinedTerm" "name" "OWL" "sameAs" "https://www.w3.org/OWL/")
+  (dict "@type" "DefinedTerm" "name" "SHACL" "sameAs" "https://www.w3.org/TR/shacl/")
+  (dict "@type" "DefinedTerm" "name" "SPARQL" "sameAs" "https://www.w3.org/TR/sparql11-query/")
+  (dict "@type" "DefinedTerm" "name" "Data Spaces" "sameAs" "http://www.wikidata.org/entity/Q107463087")
+  (dict "@type" "DefinedTerm" "name" "Geographic Information Systems" "sameAs" "http://www.wikidata.org/entity/Q483130")
+  (dict "@type" "DefinedTerm" "name" "CKAN" "sameAs" "https://ckan.org/")
 -}}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "name": "{{ .Site.Title }}",
-      "url": "{{ $base }}",
-      "image": "{{ $image }}",
-      "email": {{ if $email }}"mailto:{{ $email }}"{{ else }}null{{ end }},
-      "sameAs": [{{ range $i, $s := $sameAs }}{{ if $i }},{{ end }}"{{ $s }}"{{ end }}]
-    },
-    {
-      "@type": "WebSite",
-      "name": "{{ .Site.Title }}",
-      "url": "{{ $base }}",
-      "inLanguage": "{{ partial "lang.html" . }}"
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {{- range $i, $f := $faq -}}
-        {{- if $i }},{{ end }}
-        {
-          "@type": "Question",
-          "name": "{{ $f.q }}",
-          "acceptedAnswer": {"@type": "Answer", "text": "{{ $f.a }}"}
-        }
-        {{- end }}
-      ]
-    }
-  ]
-}
-</script>
+
+{{- $projectItems := slice -}}
+{{- range $idx, $p := $data.projects.projects -}}
+  {{- $liveURL := $p.repo -}}
+  {{- with $p.cases -}}
+    {{- with index . 0 -}}
+      {{- $liveURL = .url -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $software := dict
+    "@type" "SoftwareSourceCode"
+    "@id" (printf "%s#project-%s" $.Permalink $p.id)
+    "name" (T $p.title_key)
+    "description" (T $p.desc_key)
+    "codeRepository" $p.repo
+    "url" $liveURL
+    "contributor" (dict "@id" $personID)
+  -}}
+  {{- $projectItems = $projectItems | append (dict
+    "@type" "ListItem"
+    "position" (add $idx 1)
+    "item" $software
+  ) -}}
+{{- end -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personID
+  "identifier" (.Site.Params.github.username | default "mjanez")
+  "name" (T "hero_name")
+  "alternateName" (.Site.Params.github.username | default "mjanez")
+  "jobTitle" (T "hero_role_badge")
+  "description" (T "hero_description")
+  "url" (printf "%s/" $rootURL)
+  "image" $image
+  "sameAs" $sameAs
+  "knowsLanguage" (slice "es" "en")
+  "knowsAbout" $knowsAbout
+  "address" (dict "@type" "PostalAddress" "addressLocality" "Madrid" "addressCountry" "ES")
+-}}
+{{- if $email -}}
+  {{- $person = merge $person (dict "email" (printf "mailto:%s" $email)) -}}
+{{- end -}}
+{{- with $currentExp -}}
+  {{- $person = merge $person (dict "worksFor" (dict
+    "@type" "Organization"
+    "name" .company
+    "sameAs" .company_url
+  )) -}}
+{{- end -}}
+
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $websiteID
+  "url" (printf "%s/" $rootURL)
+  "name" .Site.Title
+  "inLanguage" (slice "en" "es")
+  "publisher" (dict "@id" $personID)
+-}}
+
+{{- $profilePage := dict
+  "@type" "ProfilePage"
+  "@id" $pageID
+  "url" .Permalink
+  "name" (printf "%s — %s" (T "hero_name") .Site.Title)
+  "description" (.Site.Params.description | default (T "hero_description"))
+  "inLanguage" $lang
+  "dateModified" (now.UTC.Format "2006-01-02T15:04:05Z")
+  "isPartOf" (dict "@id" $websiteID)
+  "about" (dict "@id" $personID)
+  "mainEntity" (dict "@id" $personID)
+  "hasPart" (dict "@id" $projectsID)
+-}}
+
+{{- $itemList := dict
+  "@type" "ItemList"
+  "@id" $projectsID
+  "name" (T "projects_title")
+  "numberOfItems" (len $projectItems)
+  "itemListElement" $projectItems
+-}}
+
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@graph" (slice $website $profilePage $person $itemList)
+-}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
