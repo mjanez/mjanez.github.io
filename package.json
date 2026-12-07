@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "Hugo + Tailwind CSS portfolio for mjanez",
   "scripts": {
-    "dev": "hugo server --disableFastRender --bind 0.0.0.0",
+    "dev": "npm run build:css && hugo server --disableFastRender --bind 0.0.0.0",
+    "fetch:stats": "node scripts/fetch-github-stats.mjs",
     "build:css": "mkdir -p ./static/css && npx tailwindcss -i ./assets/css/main.css -o ./static/css/main.css --minify",
     "build": "npm run build:css && hugo --gc --minify",
     "preview": "npm run build && npx serve public"
