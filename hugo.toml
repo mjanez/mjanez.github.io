@@ -1,4 +1,4 @@
-baseURL = 'https://mjanez.github.io/'
+baseURL = 'https://mjanez.dev/'
 languageCode = "en-gb"
 title = 'mjanez.dev'
 defaultContentLanguage = 'en'
@@ -42,13 +42,13 @@ author = "Manuel Jáñez"
     languageName = 'English'
     weight = 1
     [languages.en.params]
-      description = "mjanez.dev - Data & AI Senior Specialist | Telefónica | Product Engineering, Data Governance & Interoperability | CKAN"
+      description = "Manuel Jáñez (mjanez.dev) — Data & AI Senior Specialist @ Telefónica | Data Platforms, Data Governance, Semantic Web & Spatial Data | CKAN"
 
   [languages.es]
     languageName = 'Español'
     weight = 2
     [languages.es.params]
-      description = "mjanez.dev - Data & AI Senior Specialist | Telefónica | Ingeniería de Producto, Gobierno e Interoperabilidad de Datos | CKAN"
+      description = "Manuel Jáñez (mjanez.dev) — Data & AI Senior Specialist @ Telefónica | Plataformas de Datos, Gobierno del Dato, Web Semántica y Datos Espaciales | CKAN"
 
 [markup]
   [markup.goldmark.renderer]
