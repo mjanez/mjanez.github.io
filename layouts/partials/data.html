@@ -1,0 +1,10 @@
+{{- $parts := split hugo.Version "." -}}
+{{- $major := int (index $parts 0) -}}
+{{- $minor := int (index $parts 1) -}}
+{{- $data := dict -}}
+{{- if or (gt $major 0) (ge $minor 120) -}}
+  {{- $data = hugo.Data -}}
+{{- else -}}
+  {{- $data = site.Data -}}
+{{- end -}}
+{{- return $data -}}

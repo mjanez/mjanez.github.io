@@ -1,5 +1,7 @@
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-canvas">{{ T "skip_to_content" }}</a>
-{{ $currentLang := .Site.Language.Lang }}
+{{ $parts := split hugo.Version "." }}
+{{ $useLabel := or (gt (int (index $parts 0)) 0) (ge (int (index $parts 1)) 158) }}
+{{ $currentLang := partial "lang.html" . }}
 {{ $homes := append (slice .Site.Home) .Site.Home.Translations }}
 {{ $links := slice (dict "id" "experience" "key" "nav_experience") (dict "id" "projects" "key" "nav_projects") (dict "id" "stack" "key" "nav_stack") (dict "id" "contact" "key" "nav_contact") }}
 <header class="sticky top-0 z-40 border-b border-line bg-canvas">
@@ -19,10 +21,11 @@
     <div class="flex items-center gap-2">
       {{ range $homes }}
         {{ $lang := .Site.Language }}
-        {{ if ne $lang.Lang $currentLang }}
+        {{ $langCode := partial "lang.html" . }}
+        {{ if ne $langCode $currentLang }}
           <a href="{{ .RelPermalink }}" data-lang-base="{{ .RelPermalink }}" class="lang-switch hidden md:inline-flex h-8 items-center gap-2 rounded-lg border border-line px-3 text-sm text-ink-2 transition-colors hover:bg-raised hover:text-ink">
             <i data-lucide="languages" class="w-4 h-4"></i>
-            <span>{{ $lang.LanguageName }}</span>
+            <span>{{ if $useLabel }}{{ $lang.Label }}{{ else }}{{ $lang.LanguageName }}{{ end }}</span>
           </a>
         {{ end }}
       {{ end }}
@@ -44,10 +47,11 @@
       {{ end }}
       {{ range $homes }}
         {{ $lang := .Site.Language }}
-        {{ if ne $lang.Lang $currentLang }}
+        {{ $langCode := partial "lang.html" . }}
+        {{ if ne $langCode $currentLang }}
           <a href="{{ .RelPermalink }}" data-lang-base="{{ .RelPermalink }}" class="lang-switch h-10 flex items-center gap-2 rounded-lg px-3 text-ink-2 transition-colors hover:bg-raised hover:text-ink">
             <i data-lucide="languages" class="w-4 h-4"></i>
-            <span>{{ $lang.LanguageName }}</span>
+            <span>{{ if $useLabel }}{{ $lang.Label }}{{ else }}{{ $lang.LanguageName }}{{ end }}</span>
           </a>
         {{ end }}
       {{ end }}

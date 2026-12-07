@@ -1,3 +1,4 @@
+{{ $data := partial "data.html" . }}
 <section id="projects" class="py-20 md:py-24">
   <div class="max-w-6xl mx-auto px-6 space-y-12">
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
@@ -13,7 +14,7 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {{ range .Site.Data.projects.projects }}
+      {{ range $data.projects.projects }}
       <article class="flex flex-col h-full rounded-xl border border-line bg-surface transition-colors hover:border-ink/20">
         <div class="p-6 flex-grow flex flex-col gap-3">
           <div class="flex items-center justify-between gap-3 text-ink-3">
@@ -51,7 +52,7 @@
           {{ end }}
           <div class="flex flex-wrap gap-2">
             {{ range .tags }}
-              {{ $tagLink := index $.Site.Data.tag_links . }}
+              {{ $tagLink := index $data.tag_links . }}
               {{ if $tagLink }}
                 <a href="{{ $tagLink }}" target="_blank" rel="noopener noreferrer" class="chip">{{ T . }}</a>
               {{ else }}

@@ -1,6 +1,7 @@
+{{ $data := partial "data.html" . }}
 {{ $origin := 0 }}
-{{ range .Site.Data.experience }}
-  {{ $t := time (printf "%s-01" .start) }}
+{{ range $data.experience }}
+  {{ $t := time.AsTime (printf "%s-01" .start) }}
   {{ $m := add (mul $t.Year 12) (sub (int $t.Month) 1) }}
   {{ if or (eq $origin 0) (lt $m $origin) }}{{ $origin = $m }}{{ end }}
 {{ end }}
@@ -22,13 +23,13 @@
       </div>
 
       <ol>
-        {{ range .Site.Data.experience }}
+        {{ range $data.experience }}
         {{ $base := printf "exp_%s" .id }}
-        {{ $t := time (printf "%s-01" .start) }}
+        {{ $t := time.AsTime (printf "%s-01" .start) }}
         {{ $s := add (mul $t.Year 12) (sub (int $t.Month) 1) }}
         {{ $e := $nowIdx }}
         {{ with .end }}
-          {{ $te := time (printf "%s-01" .) }}
+          {{ $te := time.AsTime (printf "%s-01" .) }}
           {{ $e = add (mul $te.Year 12) (sub (int $te.Month) 1) }}
         {{ end }}
         {{ $left := div (mul (sub $s $origin) 100.0) $span }}
@@ -62,7 +63,7 @@
             <p class="text-ink-2 max-w-2xl">{{ T (printf "%s_desc" $base) }}</p>
             <div class="flex flex-wrap gap-2">
               {{ range .tags }}
-                {{ $tagLink := index $.Site.Data.tag_links . }}
+                {{ $tagLink := index $data.tag_links . }}
                 {{ if $tagLink }}
                   <a href="{{ $tagLink }}" target="_blank" rel="noopener noreferrer" class="chip">{{ T . }}</a>
                 {{ else }}

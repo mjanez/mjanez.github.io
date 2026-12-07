@@ -1,3 +1,4 @@
+{{ $data := partial "data.html" . }}
 {{ $hero := .Site.Params.hero }}
 {{ $roleParts := split (T $hero.role_key) " | " }}
 {{ $heroAvatar := or .Site.Params.hero_avatar .Site.Params.avatar }}
@@ -65,7 +66,7 @@
       <img src="{{ $heroAvatar }}" alt="{{ T "hero_avatar_alt" }}" class="w-full aspect-square object-cover rounded-2xl border border-line">
       <figcaption class="text-center md:text-left font-mono text-xs text-ink-3">
         {{ T $roleBadgeKey }}
-        {{ with index .Site.Data.experience 0 }}
+        {{ with index $data.experience 0 }}
           · <a href="{{ .company_url }}" class="transition-colors hover:text-accent-ink" target="_blank" rel="noopener">@{{ .company }}</a>
         {{ end }}
       </figcaption>

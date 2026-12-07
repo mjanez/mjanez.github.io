@@ -1,4 +1,5 @@
-{{- $stats := .Site.Data.github_stats -}}
+{{- $data := partial "data.html" . -}}
+{{- $stats := $data.github_stats -}}
 {{- $circ := 263.89 -}}
 {{- $pct := default 50.0 $stats.rank.percentile -}}
 {{- $offset := div (mul $circ $pct) 100.0 -}}

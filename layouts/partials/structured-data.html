@@ -23,7 +23,7 @@
       "@type": "WebSite",
       "name": "{{ .Site.Title }}",
       "url": "{{ $base }}",
-      "inLanguage": "{{ .Site.Language.Lang }}"
+      "inLanguage": "{{ partial "lang.html" . }}"
     },
     {
       "@type": "FAQPage",
