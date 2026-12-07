@@ -18,9 +18,22 @@
         <div class="p-6 flex-grow flex flex-col gap-3">
           <div class="flex items-center justify-between gap-3 text-ink-3">
             <i data-lucide="{{ .icon }}" class="w-5 h-5"></i>
-            <a href="{{ .repo }}" class="-m-2 p-2 rounded-lg transition-colors hover:text-ink" title="{{ T "projects_repo_cta" }}" aria-label="{{ T "projects_repo_cta" }}">
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            </a>
+            <div class="flex items-center gap-3">
+              {{ if eq .metric "stars" }}
+                <a href="{{ .repo }}/stargazers" target="_blank" rel="noopener noreferrer" data-repo-url="{{ .repo }}" data-repo-metric="stars" class="hidden items-center gap-1 font-mono text-xs tabular transition-colors hover:text-ink" title="{{ T "projects_stars_label" }}" aria-label="{{ T "projects_stars_label" }}">
+                  <i data-lucide="star" class="w-3.5 h-3.5"></i>
+                  <span data-metric-count></span>
+                </a>
+              {{ else if eq .metric "forks" }}
+                <a href="{{ .repo }}/forks" target="_blank" rel="noopener noreferrer" data-repo-url="{{ .repo }}" data-repo-metric="forks" class="hidden items-center gap-1 font-mono text-xs tabular transition-colors hover:text-ink" title="{{ T "projects_forks_label" }}" aria-label="{{ T "projects_forks_label" }}">
+                  <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
+                  <span data-metric-count></span>
+                </a>
+              {{ end }}
+              <a href="{{ .repo }}" target="_blank" rel="noopener noreferrer" class="-m-2 p-2 rounded-lg transition-colors hover:text-ink" title="{{ T "projects_repo_cta" }}" aria-label="{{ T "projects_repo_cta" }}">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
           </div>
           <h3 class="text-lg font-medium text-ink">{{ T .title_key }}</h3>
           <p class="text-sm leading-6 text-ink-2">{{ T .desc_key }}</p>
@@ -52,3 +65,101 @@
     </div>
   </div>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const badges = Array.from(document.querySelectorAll('[data-repo-metric]'));
+    if (!badges.length) return;
+
+    const lang = document.documentElement.lang;
+    const formatter = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
+    const labels = {
+      stars: '{{ T "projects_stars_label" }}',
+      forks: '{{ T "projects_forks_label" }}'
+    };
+    const githubUsername = '{{ .Site.Params.github.username }}'.toLowerCase();
+    const CACHE_KEY = 'gh_featured_metrics_v1';
+    const CACHE_TTL = 30 * 60 * 1000;
+
+    let cache = {};
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Date.now() - parsed.ts < CACHE_TTL && parsed.data) {
+          cache = parsed.data;
+        }
+      }
+    } catch (_) {}
+
+    const saveCache = () => {
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: cache }));
+      } catch (_) {}
+    };
+
+    const showMetric = (badge, metric, count) => {
+      if (typeof count !== 'number' || !Number.isFinite(count)) return;
+      const formatted = formatter.format(count);
+      const label = labels[metric] || '';
+      const countEl = badge.querySelector('[data-metric-count]');
+      if (countEl) countEl.textContent = formatted;
+      if (label) {
+        badge.title = `${formatted} — ${label}`;
+        badge.setAttribute('aria-label', `${formatted} ${label}`);
+      }
+      badge.classList.remove('hidden');
+      badge.classList.add('inline-flex');
+      if (window.lucide?.createIcons) {
+        window.lucide.createIcons();
+      }
+    };
+
+    const userReposPromise = Promise.resolve(window.githubRepos).catch(() => null);
+
+    badges.forEach(async (badge) => {
+      const repoUrl = badge.dataset.repoUrl || '';
+      const metric = badge.dataset.repoMetric;
+      if (metric !== 'stars' && metric !== 'forks') return;
+
+      const match = repoUrl.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
+      if (!match) return;
+      const owner = match[1];
+      const repo = match[2];
+      const slug = `${owner}/${repo}`.toLowerCase();
+
+      if (cache[slug] && typeof cache[slug][metric] === 'number') {
+        showMetric(badge, metric, cache[slug][metric]);
+        return;
+      }
+
+      if (owner.toLowerCase() === githubUsername) {
+        const userRepos = await userReposPromise;
+        if (Array.isArray(userRepos)) {
+          const found = userRepos.find((r) => (r.name || '').toLowerCase() === repo.toLowerCase());
+          if (found) {
+            cache[slug] = {
+              stars: found.stargazers_count,
+              forks: found.forks_count
+            };
+            saveCache();
+            showMetric(badge, metric, cache[slug][metric]);
+            return;
+          }
+        }
+      }
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        cache[slug] = {
+          stars: data.stargazers_count,
+          forks: data.forks_count
+        };
+        saveCache();
+        showMetric(badge, metric, cache[slug][metric]);
+      } catch (_) {}
+    });
+  });
+</script>

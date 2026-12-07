@@ -3,8 +3,7 @@
     const root = document.documentElement;
     const toggleBtn = document.getElementById('theme-toggle');
     const stored = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    let theme = stored || (prefersDark ? 'dark' : 'light');
+    let theme = stored === 'light' ? 'light' : 'dark';
 
     const refreshThemeImages = () => {
       document.querySelectorAll('[data-theme-img]').forEach((img) => {

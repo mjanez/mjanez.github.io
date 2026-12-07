@@ -1,3 +1,7 @@
+{{- $stats := .Site.Data.github_stats -}}
+{{- $circ := 263.89 -}}
+{{- $pct := default 50.0 $stats.rank.percentile -}}
+{{- $offset := div (mul $circ $pct) 100.0 -}}
 <section id="github" data-nav="projects" class="py-20 md:py-24">
   <div class="max-w-6xl mx-auto px-6 space-y-12">
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
@@ -12,17 +16,80 @@
       </a>
     </div>
 
-    <div data-gh-stats data-more="{{ T "github_stats_more" }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
-        <article class="flex min-h-[9rem] items-center justify-center rounded-xl border border-line bg-surface p-3 lg:p-4">
-          <img
-            data-theme-img
-            data-src-light="https://github-readme-stats-dusky-ten-36.vercel.app/api?username=mjanez&amp;show_icons=true&amp;locale={{ .Site.Language.Lang }}&amp;hide=stars&amp;show=prs_merged_percentage&amp;card_width=500&amp;border_color=00000000&amp;bg_color=00000000&amp;title_color=111827&amp;text_color=4b5565&amp;icon_color=0e7490&amp;ring_color=0e7490"
-            data-src-dark="https://github-readme-stats-dusky-ten-36.vercel.app/api?username=mjanez&amp;show_icons=true&amp;locale={{ .Site.Language.Lang }}&amp;hide=stars&amp;show=prs_merged_percentage&amp;card_width=500&amp;border_color=00000000&amp;bg_color=00000000&amp;title_color=eef0f5&amp;text_color=a3a9b8&amp;icon_color=06b6d4&amp;ring_color=06b6d4"
-            src="https://github-readme-stats-dusky-ten-36.vercel.app/api?username=mjanez&amp;show_icons=true&amp;locale={{ .Site.Language.Lang }}&amp;hide=stars&amp;show=prs_merged_percentage&amp;card_width=500&amp;border_color=00000000&amp;bg_color=00000000&amp;title_color=111827&amp;text_color=4b5565&amp;icon_color=0e7490&amp;ring_color=0e7490"
-            alt="{{ T "github_stats_overview_alt" }}"
-            class="h-auto w-full max-w-[440px]"
-            loading="lazy">
-        </article>
+    <div data-gh-stats data-more="{{ T "github_stats_more" }}" class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
+      <article data-tile="overview" class="flex flex-col justify-between gap-4 rounded-xl border border-line bg-surface p-5 lg:p-6">
+        <p class="text-base font-medium text-ink">{{ T "github_stats_overview_title" }}</p>
+        <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:gap-6">
+          <dl class="min-w-0 max-w-[20rem] space-y-2 text-sm">
+            <div class="reveal flex items-center justify-between gap-3" style="--i: 0">
+              <dt class="flex items-center gap-2 min-w-0 text-ink-2">
+                <i data-lucide="history" class="w-4 h-4 shrink-0 text-accent-ink"></i>
+                <span class="truncate">{{ T "github_stats_commits" }} ({{ $stats.year }})</span>
+              </dt>
+              <dd data-stat-k="{{ $stats.commits }}" class="font-mono font-medium text-ink tabular shrink-0">{{ $stats.commits }}</dd>
+            </div>
+            <div class="reveal flex items-center justify-between gap-3" style="--i: 1">
+              <dt class="flex items-center gap-2 min-w-0 text-ink-2">
+                <i data-lucide="git-pull-request" class="w-4 h-4 shrink-0 text-accent-ink"></i>
+                <span class="truncate">{{ T "github_stats_total_prs" }}</span>
+              </dt>
+              <dd data-stat-k="{{ $stats.prs }}" class="font-mono font-medium text-ink tabular shrink-0">{{ $stats.prs }}</dd>
+            </div>
+            <div class="reveal flex items-center justify-between gap-3" style="--i: 2">
+              <dt class="flex items-center gap-2 min-w-0 text-ink-2">
+                <i data-lucide="percent" class="w-4 h-4 shrink-0 text-accent-ink"></i>
+                <span class="truncate">{{ T "github_stats_prs_merged_pct" }}</span>
+              </dt>
+              <dd data-stat-pct="{{ $stats.prsMergedPercentage }}" class="font-mono font-medium text-ink tabular shrink-0">{{ $stats.prsMergedPercentage }}%</dd>
+            </div>
+            <div class="reveal flex items-center justify-between gap-3" style="--i: 3">
+              <dt class="flex items-center gap-2 min-w-0 text-ink-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-accent-ink"></i>
+                <span class="truncate">{{ T "github_stats_total_issues" }}</span>
+              </dt>
+              <dd data-stat-k="{{ $stats.issues }}" class="font-mono font-medium text-ink tabular shrink-0">{{ $stats.issues }}</dd>
+            </div>
+            <div class="reveal flex items-center justify-between gap-3" style="--i: 4">
+              <dt class="flex items-center gap-2 min-w-0 text-ink-2">
+                <i data-lucide="book-marked" class="w-4 h-4 shrink-0 text-accent-ink"></i>
+                <span class="truncate">{{ T "github_stats_contributed_to" }}</span>
+              </dt>
+              <dd data-stat-k="{{ $stats.contributedTo }}" class="font-mono font-medium text-ink tabular shrink-0">{{ $stats.contributedTo }}</dd>
+            </div>
+          </dl>
+
+          <div class="flex items-center justify-center sm:px-2 lg:px-3">
+            <div
+              class="relative inline-flex items-center justify-center"
+              style="width: 84px; height: 84px;"
+              role="img"
+              aria-label="{{ T "github_stats_rank_label" }}: {{ $stats.rank.level }}">
+              <svg width="84" height="84" class="-rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="42"
+                  fill="none"
+                  stroke="rgb(var(--accent-ink) / 0.18)"
+                  stroke-width="7" />
+                <circle
+                  data-gh="rank-ring"
+                  data-target-offset="{{ printf "%.2f" $offset }}"
+                  cx="50"
+                  cy="50"
+                  r="42"
+                  fill="none"
+                  stroke="rgb(var(--accent-ink))"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                  stroke-dasharray="{{ $circ }}"
+                  stroke-dashoffset="{{ printf "%.2f" $offset }}" />
+              </svg>
+              <span class="absolute font-mono text-xl font-medium leading-none text-ink tabular">{{ $stats.rank.level }}</span>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <div data-tile="forks" class="flex flex-col gap-5 rounded-xl border border-line bg-surface p-5 lg:p-6">
         <div class="flex gap-8 shrink-0">
@@ -40,7 +107,7 @@
         </div>
       </div>
 
-      <div data-tile="langs" class="sm:col-span-2 space-y-5 rounded-xl border border-line bg-surface p-6 lg:p-8">
+      <div data-tile="langs" class="md:col-span-2 space-y-5 rounded-xl border border-line bg-surface p-6 lg:p-8">
         <p class="text-base font-medium text-ink">{{ T "github_stats_languages" }}</p>
         <div data-gh="lang-bar" class="flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-raised"></div>
         <ul data-gh="lang-legend" class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-3 text-sm">
@@ -63,17 +130,24 @@
     const field = (name) => root.querySelector(`[data-gh="${name}"]`);
     const lang = document.documentElement.lang;
     const integer = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
+    const compactDecimal = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+    const pctFormat = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
     const share = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const profile = '{{ .Site.Params.links.github }}';
     const user = '{{ .Site.Params.github.username }}';
     const FORKS_SHOWN = 6;
     const LANG_STEPS = ['bg-accent', 'bg-ink/80', 'bg-ink/60', 'bg-ink/45', 'bg-ink/30', 'bg-ink/20'];
 
+    const formatK = (v) => {
+      const rounded = Math.round(v);
+      return rounded >= 1000 ? `${compactDecimal.format(rounded / 1000)}k` : integer.format(rounded);
+    };
+
     const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (motion) root.setAttribute('data-animate', '');
 
     const whenVisible = (el) => new Promise((resolve) => {
-      if (!motion || !('IntersectionObserver' in window)) return resolve();
+      if (!el || !motion || !('IntersectionObserver' in window)) return resolve();
       const observer = new IntersectionObserver((entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           observer.disconnect();
@@ -98,8 +172,39 @@
     };
 
     const reveal = (items) => items.forEach((item) => item.classList.add('is-in'));
+    const overviewTile = root.querySelector('[data-tile="overview"]');
+    const overviewSeen = whenVisible(overviewTile);
     const forksSeen = whenVisible(root.querySelector('[data-tile="forks"]'));
     const langsSeen = whenVisible(root.querySelector('[data-tile="langs"]'));
+
+    if (overviewTile) {
+      const ring = field('rank-ring');
+      const targetOffset = Number(ring?.dataset.targetOffset || 0);
+      const kEls = Array.from(overviewTile.querySelectorAll('[data-stat-k]'));
+      const pctEls = Array.from(overviewTile.querySelectorAll('[data-stat-pct]'));
+      const rows = Array.from(overviewTile.querySelectorAll('.reveal'));
+
+      if (motion && ring) {
+        ring.style.strokeDashoffset = '263.89';
+        kEls.forEach((el) => { el.textContent = '0'; });
+        pctEls.forEach((el) => { el.textContent = `${pctFormat.format(0)}%`; });
+      } else {
+        kEls.forEach((el) => { el.textContent = formatK(Number(el.dataset.statK)); });
+        pctEls.forEach((el) => { el.textContent = `${pctFormat.format(Number(el.dataset.statPct))}%`; });
+      }
+
+      overviewSeen.then(() => {
+        reveal(rows);
+        kEls.forEach((el) => countUp(el, Number(el.dataset.statK), formatK, 900));
+        pctEls.forEach((el) => countUp(el, Number(el.dataset.statPct), (v) => `${pctFormat.format(v)}%`, 900));
+        if (motion && ring) {
+          requestAnimationFrame(() => {
+            ring.style.transition = 'stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1)';
+            ring.style.strokeDashoffset = String(targetOffset);
+          });
+        }
+      });
+    }
 
     const prs = fetch('https://api.github.com/search/issues?q=author:' + user + '+is:pr+is:merged+-user:' + user + '&per_page=1')
       .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
