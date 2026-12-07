@@ -20,15 +20,15 @@
 - id: hero_avatar_alt
   translation: "Retrato de Manuel Jáñez"
 - id: hero_role
-  translation: "Experto en Datos & GIS | CKAN | Gobierno e Interoperabilidad de datos"
+  translation: "Plataformas de Datos e Interoperabilidad"
 - id: hero_role_badge
-  translation: "Data & AI Sr Specialist"
+  translation: "Data & AI Senior Specialist"
 - id: hero_description
-  translation: "Especialista en interoperabilidad técnica y semántica, infraestructuras de datos y sistemas geoespaciales. Transformo datos complejos en soluciones estándar, accesibles y valiosas."
+  translation: "Diseño y desarrollo soluciones, catálogos y estándares abiertos: desde gobierno del dato, web semántica y espacios de datos hasta infraestructuras geoespaciales."
 - id: hero_status_label
   translation: "Enfoque actual"
 - id: hero_status_value
-  translation: "Data & AI Sr Specialist @ Telefónica"
+  translation: "Data & AI Senior Specialist @ Telefónica"
 - id: hero_cta_projects
   translation: "Proyectos"
 - id: hero_cta_github
@@ -48,16 +48,20 @@
   translation: "10"
 - id: hero_stat_years_suffix
   translation: "años"
+- id: hero_stat_data_title
+  translation: "DATA & AI"
 - id: hero_stat_data_label
   translation: "Gobierno e interoperabilidad"
-- id: hero_stat_gis_label
-  translation: "Soluciones geo (OGC/INSPIRE)"
+- id: hero_stat_product_title
+  translation: "PRODUCT"
+- id: hero_stat_product_label
+  translation: "Plataformas, Open Data y GIS"
 
 # Experiencia - Metadatos de sección
 - id: exp_title
   translation: "Experiencia profesional"
 - id: exp_subtitle
-  translation: "Asesoría y desarrollo de estrategias de datos, interoperabilidad y soluciones GIS."
+  translation: "Más de diez años construyendo plataformas de publicación y gobierno del dato, estándares de interoperabilidad y soluciones geoespaciales para sector público y gran empresa."
 - id: exp_current_badge
   translation: "Actual"
 
@@ -67,7 +71,7 @@
 - id: exp_telefonica_role
   translation: "Data & AI Senior Specialist"
 - id: exp_telefonica_desc
-  translation: "Consultoría para la adopción de modelos de Gobierno del Dato, ecosistemas federados y de datos soberanos. Iniciativas estratégicas Data & AI."
+  translation: "Desarrollo de soluciones de gobierno del dato y de la IA, integraciones e iniciativas estratégicas de Espacios de Datos y Web Semántica."
 
 # Experiencia - NEORIS
 - id: exp_neoris_period
@@ -75,7 +79,7 @@
 - id: exp_neoris_role
   translation: "Data Experienced Consultant"
 - id: exp_neoris_desc
-  translation: "Consultoría técnica en gobierno del dato, arquitectura y plataformas semánticas. Puente entre estrategia normativa e implementación."
+  translation: "Arquitectura e ingeniería de plataformas semánticas y de gobierno del dato, conectando estrategia normativa con productos en producción."
 
 # Experiencia - datos.gob.es (Red.es)
 - id: exp_datosgobes_period
@@ -121,11 +125,15 @@
 - id: projects_title
   translation: "Proyectos destacados"
 - id: projects_subtitle
-  translation: "Open Source, estándares y soluciones GIS&Data."
+  translation: "Productos open-source, estándares de interoperabilidad y herramientas para gestión, publicación y calidad del dato."
 - id: projects_view_all
   translation: "Ver todos en GitHub"
 - id: projects_repo_cta
   translation: "Abrir repositorio"
+- id: projects_stars_label
+  translation: "Estrellas en GitHub"
+- id: projects_forks_label
+  translation: "Forks en GitHub"
 
 - id: more_projects
   translation: "Proyectos paralelos y experimentos"
@@ -172,10 +180,10 @@
   translation: "SHACL Validator"
 - id: proj_shacl_desc
   translation: "Aplicación web para validar catálogos RDF frente a perfiles de aplicación. Crítico para la calidad de datos."
-- id: proj_portaljsomd_title
-  translation: "Portal.js Starter OpenMetadata"
-- id: proj_portaljsomd_desc
-  translation: "Despliegue basado en Docker de plantilla del framework PortalJS para OpenMetadata."
+- id: proj_schemingdcat_title
+  translation: "ckanext-schemingdcat"
+- id: proj_schemingdcat_desc
+  translation: "Extensión CKAN que amplía ckanext-scheming con esquemas personalizados, validación y harvesters para perfiles DCAT-AP, GeoDCAT-AP e INSPIRE."
 - id: proj_metadata_quality_title
   translation: "Metadata Quality (MQA)"
 - id: proj_metadata_quality_desc
@@ -193,15 +201,17 @@
 - id: proj_ckan_case_bne
   translation: "Catálogo de datos abiertos de la BNE"
 - id: proj_ckan_case_iepnb
-  translation: "Catálogo del Inventario Español de Patrimonio Natural y Biodiversidad"
-- id: proj_portaljsomd_case_package
-  translation: "Imagen de contenedor Portal.js Starter OMD"
+  translation: "Inventario Español del Patrimonio Natural y la Biodiversidad"
+- id: proj_schemingdcat_case_releases
+  translation: "Releases y esquemas DCAT-AP / INSPIRE"
 - id: proj_metadata_case_demo
   translation: "Demo en vivo de Metadata Quality"
-- id: proj_sparql_title
-  translation: "SPARQL Naturalizer"
-- id: proj_sparql_desc
-  translation: "App Next.js que traduce lenguaje natural a consultas SPARQL para acceso intuitivo a datos (IA + Semántica)."
+- id: proj_marmot_title
+  translation: "Marmot"
+- id: proj_marmot_desc
+  translation: "Catálogo de datos open-source nativo para IA con linaje interactivo, consultas SQL gobernadas y servidor MCP integrado en un único binario Go."
+- id: proj_marmot_case_web
+  translation: "Sitio web y documentación de Marmot"
 - id: proj_shacl_case_live
   translation: "SHACL Validator en vivo"
 
@@ -225,7 +235,7 @@
 - id: stack_title
   translation: "Stack tecnológico y herramientas"
 - id: stack_subtitle
-  translation: "Tecnologías probadas para plataformas de datos, semántica y GIS."
+  translation: "Tecnologías probadas para plataformas de datos, semántica, IA y GIS."
 - id: stack_cat_gis
   translation: "GIS & Geo"
 - id: stack_cat_gis_subtitle
@@ -233,7 +243,7 @@
 - id: stack_cat_open
   translation: "Datos"
 - id: stack_cat_open_subtitle
-  translation: "Interoperabilidad y calidad"
+  translation: "Gobierno, semántica y espacios de datos"
 - id: stack_cat_web
   translation: "Full Stack"
 - id: stack_cat_web_subtitle
@@ -252,34 +262,38 @@
 - id: stack_item_python_geo
   translation: "Python / GDAL"
 - id: stack_item_semantic_quality
-  translation: "RDF / SHACL / SPARQL"
+  translation: "OWL / RDF / SHACL / SPARQL"
 - id: stack_item_catalog_platforms
-  translation: "CKAN / Datahub / Portal.js"
+  translation: "Marmot / OpenMetadata / CKAN / Datahub"
 - id: stack_item_graph_databases
   translation: "Virtuoso / Neo4j / Protégé"
+- id: stack_item_data_spaces
+  translation: "Espacios de Datos / DCAT-AP / JSON-LD"
 - id: stack_item_data_pipeline_governance
   translation: "ETL / Great Expectations"
 - id: stack_item_backend_python
   translation: "Python (FastAPI, Django)"
 - id: stack_item_backend_node
-  translation: "Node.js / Express"
+  translation: "Go / Node.js / Express"
 - id: stack_item_frontend_react
-  translation: "React / Next.js"
+  translation: "React / Next.js / Svelte"
 - id: stack_item_design_systems
   translation: "Tailwind CSS"
+- id: stack_item_agentic_ai
+  translation: "IA Agéntica / MCP / RAG"
 - id: stack_item_containers_orchestration
   translation: "Docker / Kubernetes"
 - id: stack_item_ci_cd
   translation: "GitHub Actions / Jenkins"
 - id: stack_item_cloud_platforms
-  translation: "AWS / GCP"
+  translation: "AWS / Azure / Google Cloud"
 - id: stack_item_ops_automation
   translation: "Terraform / Ansible"
 
 - id: contact_title
-  translation: "¿Trabajas en una plataforma de datos?"
+  translation: "¿Trabajas en una plataforma o catálogo de datos?"
 - id: contact_body
-  translation: "Centrado en el análisis, desarrollo e implementación de especificaciones de datos (DCAT-AP-ES), infraestructuras para la publicación (Open Data/ERPD), desarrollos sobre espacios de datos y web semántica. Mi enfoque prioriza el intercambio de información al máximo nivel de interoperabilidad técnica y normativa."
+  translation: "Abierto a colaborar e intercambiar ideas sobre gobierno del dato e IA, modelado semántico (DCAT-AP-ES, OWL/SHACL), espacios de datos, portales de publicación abierta e infraestructuras geoespaciales (OGC/INSPIRE)."
 - id: contact_primary_cta
   translation: "Enviar email"
 - id: contact_secondary_cta
@@ -291,8 +305,20 @@
   translation: "Instantánea en tiempo real desde GitHub."
 - id: github_stats_view_profile
   translation: "Abrir perfil de GitHub"
-- id: github_stats_overview_alt
-  translation: "Tarjeta de resumen de GitHub"
+- id: github_stats_overview_title
+  translation: "Estadísticas de GitHub"
+- id: github_stats_commits
+  translation: "Commits totales"
+- id: github_stats_total_prs
+  translation: "PRs totales"
+- id: github_stats_prs_merged_pct
+  translation: "PRs fusionadas"
+- id: github_stats_total_issues
+  translation: "Issues totales"
+- id: github_stats_contributed_to
+  translation: "Contribuciones (último año)"
+- id: github_stats_rank_label
+  translation: "Nivel de actividad en GitHub"
 - id: github_stats_languages
   translation: "Lenguajes más usados"
 - id: github_stats_forks
@@ -325,6 +351,8 @@
 
 - id: tag_data_strategy
   translation: "Estrategia de datos"
+- id: tag_product_engineering
+  translation: "Ingeniería de producto"
 - id: tag_ckan
   translation: "CKAN"
 - id: tag_application_standards
@@ -375,13 +403,17 @@
   translation: "SHACL"
 - id: tag_mqa
   translation: "MQA"
+- id: tag_go
+  translation: "Go"
 
 - id: tag_exp_telefonica_1
   translation: "Gobierno del Dato"
 - id: tag_exp_telefonica_2
-  translation: "Espacios de datos"
+  translation: "Ingeniería de producto"
 - id: tag_exp_telefonica_3
-  translation: "Estrategia de datos"
+  translation: "Espacios de datos"
+- id: tag_exp_telefonica_4
+  translation: "Ingeniería ontológica"
 
 - id: tag_exp_neoris_1
   translation: "Estrategia de datos"

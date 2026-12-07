@@ -15,6 +15,7 @@ categories:
       - "stack_item_semantic_quality"
       - "stack_item_catalog_platforms"
       - "stack_item_graph_databases"
+      - "stack_item_data_spaces"
       - "stack_item_data_pipeline_governance"
 
   - title_key: "stack_cat_web"
@@ -25,6 +26,7 @@ categories:
       - "stack_item_backend_node"
       - "stack_item_frontend_react"
       - "stack_item_design_systems"
+      - "stack_item_agentic_ai"
 
   - title_key: "stack_cat_infra"
     subtitle_key: "stack_cat_infra_subtitle"

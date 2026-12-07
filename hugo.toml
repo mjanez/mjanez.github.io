@@ -42,13 +42,13 @@ author = "Manuel Jáñez"
     languageName = 'English'
     weight = 1
     [languages.en.params]
-      description = "mjanez.dev - Data & GIS Expert | CKAN | Data Governance & Interoperability"
+      description = "mjanez.dev - Data & AI Senior Specialist | Telefónica | Product Engineering, Data Governance & Interoperability | CKAN"
 
   [languages.es]
     languageName = 'Español'
     weight = 2
     [languages.es.params]
-      description = "mjanez.dev - Experto en datos y GIS | CKAN | Gobierno e interoperabilidad de datos"
+      description = "mjanez.dev - Data & AI Senior Specialist | Telefónica | Ingeniería de Producto, Gobierno e Interoperabilidad de Datos | CKAN"
 
 [markup]
   [markup.goldmark.renderer]
