@@ -3,7 +3,7 @@
 {{ $roleParts := split (T $hero.role_key) " | " }}
 {{ $heroAvatar := or .Site.Params.hero_avatar .Site.Params.avatar }}
 {{ $roleBadgeKey := or $hero.role_badge_key $hero.role_key }}
-<section id="hero" class="md:min-h-[calc(100svh-4rem)] flex items-center py-16 md:py-24">
+<section id="hero" class="pt-16 pb-10 md:pt-24 md:pb-12">
   <div class="max-w-6xl mx-auto px-6 w-full grid md:grid-cols-[1.4fr_1fr] gap-12 lg:gap-20 items-center">
     <div class="space-y-8">
       <div class="space-y-4 rise" style="--i: 0">
