@@ -1,7 +1,7 @@
 {{- $lang := partial "lang.html" . -}}
 {{- $title := printf "%s — %s" (T "hero_name") .Site.Title -}}
 {{- $desc := .Site.Params.description | default (T "hero_description") -}}
-{{- $image := (.Site.Params.hero_avatar | default "/images/portrait.jpg") | absURL -}}
+{{- $image := (.Site.Params.hero_avatar | default "/images/portrait.webp") | absURL -}}
 {{- $homes := append (slice .Site.Home) .Site.Home.Translations -}}
 <head>
   <meta charset="UTF-8">

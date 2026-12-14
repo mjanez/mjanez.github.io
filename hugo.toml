@@ -12,7 +12,7 @@ author = "Manuel Jáñez"
 [params]
   author = "Manuel Jáñez"
   avatar = "https://avatars.githubusercontent.com/u/96422458"
-  hero_avatar = "/images/portrait.jpg"
+  hero_avatar = "/images/portrait.webp"
 
   [params.brand]
     short = "mjanez.dev"

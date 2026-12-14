@@ -5,7 +5,7 @@
 {{- $personID := printf "%s/#person" $rootURL -}}
 {{- $pageID := printf "%s#profilepage" .Permalink -}}
 {{- $projectsID := printf "%s#featured-projects" .Permalink -}}
-{{- $image := (.Site.Params.hero_avatar | default "/images/portrait.jpg") | absURL -}}
+{{- $image := (.Site.Params.hero_avatar | default "/images/portrait.webp") | absURL -}}
 {{- $email := .Site.Params.links.email | default "" -}}
 {{- $sameAs := slice .Site.Params.links.github .Site.Params.links.linkedin -}}
 {{- $currentExp := index $data.experience 0 -}}
